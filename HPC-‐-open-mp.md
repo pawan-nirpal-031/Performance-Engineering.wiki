@@ -1,18 +1,18 @@
 Welcome to the Performance-Engineering wiki!
-  // default num of threads for this program if no num_threads() specified for
-  // any parallel reigon, num_threads() can be specified for a parallel reigon
-  // and different parallel reigons can have different numbers of threads
-  // working on it.
-  // atomic is silightly faster than critical section based thread sync, as most
-    // architectures have it in ISA itself, if no target specific atomic inst is
-    // available in ISA, then compiler will fall back to generating code based on
-    // critical section. The reason this code in not within for loop is due to the
-    // fact that atomics or cs based thread sync introduces serial execution to the
-    // code, and it will have a performance penalty for each loop iteration, in some
-    // cases we might not use omp as well, that being said we can use a thread local
-    // variable and finally after looping is done in data space by multiple threads,
-    // it can be consolidated, assuming the opreation is associative, like sums and
-    // products.
+  default num of threads for this program if no num_threads() specified for
+  any parallel reigon, num_threads() can be specified for a parallel reigon
+  and different parallel reigons can have different numbers of threads
+  working on it.
+  atomic is silightly faster than critical section based thread sync, as most
+  architectures have it in ISA itself, if no target specific atomic inst is
+  available in ISA, then compiler will fall back to generating code based on
+  critical section. The reason this code in not within for loop is due to the
+  fact that atomics or cs based thread sync introduces serial execution to the
+  code, and it will have a performance penalty for each loop iteration, in some
+  cases we might not use omp as well, that being said we can use a thread local
+  variable and finally after looping is done in data space by multiple threads,
+  it can be consolidated, assuming the opreation is associative, like sums and
+  products.
 
 
 omp parallel for :
